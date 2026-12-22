@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">BA</span>
+    <div><h1>BotArena</h1><p>Sealed-bid delivery duels · deterministic replays</p></div>
+  </div>
+  <nav id="tabs" aria-label="Screens">
+    <button data-screen="arena" class="tab active">Arena</button>
+    <button data-screen="replay" class="tab">Replay</button>
+    <button data-screen="leaderboard" class="tab">Leaderboard</button>
+    <button data-screen="versions" class="tab">Versions</button>
+    <button data-screen="developer" class="tab">Developer</button>
+  </nav>
+</header>
+
+<section class="rules-strip">
+  <strong>The duel:</strong> 30 delivery orders (1–5 units, ceiling 8–28) ·
+  each bot starts a leg with <strong>24 capacity</strong> · cost <strong>3/unit</strong> ·
+  valid bid = whole number <strong>above cost, at or below ceiling</strong>, capacity permitting ·
+  <strong>lowest valid bid wins</strong> and earns bid − cost · equal bids: <strong>Seat A</strong> (fixed tie priority) ·
+  no valid bid: nobody · same orders twice, <strong>seats swapped</strong> · higher total wins.
+</section>
+
+<main>
+  <section id="screen-arena" class="screen active"></section>
+  <section id="screen-replay" class="screen"></section>
+  <section id="screen-leaderboard" class="screen"></section>
+  <section id="screen-versions" class="screen"></section>
+  <section id="screen-developer" class="screen"></section>
+</main>
+
+<footer>Offline static app · no network requests · same seed + same bots = same duel log, every time.</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
